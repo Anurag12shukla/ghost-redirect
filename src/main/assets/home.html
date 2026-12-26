@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:540px;background:#101014;color:#f7f5fc;font:15px/1.45 system-ui,sans-serif;padding:22px 20px 36px;color-scheme:dark}
+header,section,summary{display:flex;align-items:center;gap:12px}header{font-weight:600;font-size:18px;letter-spacing:-.5px}header small{margin-left:auto;color:#c2bbc9;border:1px solid #39373f;padding:4px 10px;border-radius:30px;font-size:12px}
+article{margin-top:24px;position:relative;overflow:hidden;background:linear-gradient(125deg,#e1d7ff,#b39afa);color:#241943;padding:22px;border-radius:28px}
+label,h2{display:block;text-transform:uppercase;font-size:11px;font-weight:700;letter-spacing:1.6px}
+h1{font-size:34px;line-height:1.05;letter-spacing:-1.5px;font-weight:650;margin:17px 0 24px}
+.art{position:absolute;right:-12px;top:12px;width:45%;transform:rotate(10deg)}
+button,input{font:inherit;border:0;border-radius:16px;width:100%;padding:15px;color:inherit;background:#202026}
+button{background:#241943;color:white;font-weight:600;cursor:pointer;transition:transform .15s}button:active{transform:scale(.97)}
+h2{color:#c6afff;margin:25px 4px 11px}section,details{background:#202026;padding:16px;border-radius:20px}section{margin-bottom:8px}
+i{width:40px;height:40px;flex:none;border-radius:14px;background:#373044;display:grid;place-items:center;color:#d2bdff;font-style:normal;font-size:21px}
+p{margin:3px 0 0;color:#bcb9c6;font-size:13px}b{font-weight:550}summary{cursor:pointer;font-weight:550;min-height:24px}summary:after{content:'+';margin-left:auto;color:#cbb2ff;font-size:21px}details[open] summary:after{content:'−'}details{margin-bottom:8px}details p{margin:10px 0;line-height:1.6}input{background:#121216;margin-bottom:10px}details button{background:#cdb9ff;color:#251c3a}footer{font-size:12px;text-align:center;color:#aaa6b4;margin-top:20px}#msg:empty{display:none}#msg{color:#dfcaff;margin:14px 4px}
+</style>
+<header><svg width="32" height="32" viewBox="0 0 64 64"><defs><g id="logo"><path fill="currentColor" d="M8 49V29a24 24 0 0 1 48 0v20q0 12-12 4-12 10-24 0-12 8-12-4"/><path d="M32 19v22m-10-10 10 10 10-10" fill="none" stroke="var(--ink,#101014)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></defs><use href="#logo" color="#c7afff"/></svg>Ghost Redirect<small>v0.5</small></header>
+<article><label>Chrome → Ghost</label><h1>Send a<br>download</h1>
+<svg class="art" viewBox="0 0 150 135" aria-hidden="true"><g stroke="#eee6ff" fill="none"><circle cx="80" cy="67" r="61"/><circle cx="80" cy="67" r="49"/></g><use href="#logo" transform="translate(40 25) scale(1.28)" color="#281c47" style="--ink:#cebaff"/><path fill="white" d="M25 16q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13M120 85q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10"/></svg>
+<button onclick="document.querySelector('details').open=true;field.focus()">Paste a link &nbsp; ↗</button></article>
+<h2>Connection</h2>
+<section><i>↓</i><div><b>Ghost Downloader</b><p id="status">Checking app…</p></div></section>
+<section><i>☝︎</i><div><b>Chrome 159 · Automatic</b><p>Restart Chrome to see the hook status message</p></div></section>
+<h2>Tools</h2>
+<details><summary>Send an HTTPS link</summary><p>Ghost receives the full link, including any private tokens. Only share links you trust.</p><input type="url" aria-label="HTTPS link" placeholder="https://…" autocomplete="off" spellcheck="false" id="field"><button onclick="sendLink(field.value.trim())">Open in Ghost</button></details>
+<details><summary>Test Ghost Downloader</summary><p>Opens a draft for https://example.com/ in Ghost. Cancel the draft after checking the address. This tests sharing only.</p><button onclick="sendLink('https://example.com/')">Open test draft</button></details>
+<div id="msg" role="status"></div>
+<details><summary>Set up Chrome in Vector</summary><p>Enable Ghost Redirect in Vector. Select only Chrome (com.android.chrome), then force-stop and reopen Chrome.</p><p>Tap a public HTTPS file link with Chrome in focus. Check for a Ghost draft and duplicate downloads. Download link uses the same path. If it fails, use Share link → Ghost Downloader.</p><p>If Chrome keeps the download, check Vector logs for GhostRedirect. Disable the module and restart Chrome to revert.</p></details>
+<footer>Incognito stays in Chrome · No cookies shared</footer>
+<script>
+const field=document.querySelector('#field'), msg=document.querySelector('#msg');
+function refresh(){document.querySelector('#status').textContent=window.Device?(Device.ready()?'Sharing available':'Sharing unavailable'):'Preview · Device check unavailable'}
+function sendLink(s){
+try{const u=new URL(s);if(!/^https:\/\//i.test(s)||u.username||u.password)throw Error()}catch{msg.textContent='Enter a valid HTTPS link without credentials.';return}
+if(!window.Device){msg.textContent='Preview only. Open the Android app to send.';return}
+if(Device.send(s)){field.value='';msg.textContent='Draft requested. Confirm the address in Ghost.'}else msg.textContent='Could not open Ghost. Check the link and installed app.'
+}
+refresh()
+</script></html>

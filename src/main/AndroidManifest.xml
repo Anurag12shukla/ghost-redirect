@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <queries><package android:name="com.xychr.ghostdownloader"/></queries>
+ <application android:theme="@android:style/Theme.Material.NoActionBar" android:icon="@drawable/mark" android:label="Ghost Redirect" android:allowBackup="false">
+  <meta-data android:name="xposedmodule" android:value="true"/>
+  <meta-data android:name="xposeddescription" android:value="Send Chrome Download link actions to Ghost"/>
+  <meta-data android:name="xposedminversion" android:value="82"/>
+  <activity android:name=".Home" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
+ </application>
+</manifest>
