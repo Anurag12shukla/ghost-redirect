@@ -13,13 +13,13 @@ h2{color:#c6afff;margin:25px 4px 11px}section,details{background:#202026;padding
 i{width:40px;height:40px;flex:none;border-radius:14px;background:#373044;display:grid;place-items:center;color:#d2bdff;font-style:normal;font-size:21px}
 p{margin:3px 0 0;color:#bcb9c6;font-size:13px}b{font-weight:550}summary{cursor:pointer;font-weight:550;min-height:24px}summary:after{content:'+';margin-left:auto;color:#cbb2ff;font-size:21px}details[open] summary:after{content:'−'}details{margin-bottom:8px}details p{margin:10px 0;line-height:1.6}input{background:#121216;margin-bottom:10px}details button{background:#cdb9ff;color:#251c3a}footer{font-size:12px;text-align:center;color:#aaa6b4;margin-top:20px}#msg:empty{display:none}#msg{color:#dfcaff;margin:14px 4px}
 </style>
-<header><svg width="32" height="32" viewBox="0 0 64 64"><defs><g id="logo"><path fill="currentColor" d="M8 49V29a24 24 0 0 1 48 0v20q0 12-12 4-12 10-24 0-12 8-12-4"/><path d="M32 19v22m-10-10 10 10 10-10" fill="none" stroke="var(--ink,#101014)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></defs><use href="#logo" color="#c7afff"/></svg>Ghost Redirect<small>v0.5</small></header>
+<header><svg width="32" height="32" viewBox="0 0 64 64"><defs><g id="logo"><path fill="currentColor" d="M8 49V29a24 24 0 0 1 48 0v20q0 12-12 4-12 10-24 0-12 8-12-4"/><path d="M32 19v22m-10-10 10 10 10-10" fill="none" stroke="var(--ink,#101014)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></defs><use href="#logo" color="#c7afff"/></svg>Ghost Redirect<small>v0.6</small></header>
 <article><label>Chrome → Ghost</label><h1>Send a<br>download</h1>
 <svg class="art" viewBox="0 0 150 135" aria-hidden="true"><g stroke="#eee6ff" fill="none"><circle cx="80" cy="67" r="61"/><circle cx="80" cy="67" r="49"/></g><use href="#logo" transform="translate(40 25) scale(1.28)" color="#281c47" style="--ink:#cebaff"/><path fill="white" d="M25 16q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13M120 85q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10"/></svg>
 <button onclick="document.querySelector('details').open=true;field.focus()">Paste a link &nbsp; ↗</button></article>
 <h2>Connection</h2>
 <section><i>↓</i><div><b>Ghost Downloader</b><p id="status">Checking app…</p></div></section>
-<section><i>☝︎</i><div><b>Chrome 159 · Automatic</b><p>Restart Chrome to see the hook status message</p></div></section>
+<section><i>☝︎</i><div><b>Chrome · Adaptive routing</b><p>Restart Chrome to check compatibility</p></div></section>
 <h2>Tools</h2>
 <details><summary>Send an HTTPS link</summary><p>Ghost receives the full link, including any private tokens. Only share links you trust.</p><input type="url" aria-label="HTTPS link" placeholder="https://…" autocomplete="off" spellcheck="false" id="field"><button onclick="sendLink(field.value.trim())">Open in Ghost</button></details>
 <details><summary>Test Ghost Downloader</summary><p>Opens a draft for https://example.com/ in Ghost. Cancel the draft after checking the address. This tests sharing only.</p><button onclick="sendLink('https://example.com/')">Open test draft</button></details>

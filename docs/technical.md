@@ -1,4 +1,4 @@
-# Ghost Redirect 0.5
+# Ghost Redirect 0.6
 
 Experimental Android companion for sending HTTPS links to Ghost Downloader. The launcher works independently of Vector. The optional legacy Xposed module targets Chrome Stable only.
 
@@ -26,7 +26,7 @@ The source targets Chrome 159.0.8154.112 and Ghost 4.7.1. Vector 2.2 with Androi
 ## Troubleshooting
 
 - **Sharing unavailable** — check that Ghost Downloader is enabled in the same Android profile. Test Chrome → Share link → Ghost Downloader.
-- **Chrome downloads normally** — look for GhostRedirect in Vector logs. “Auto bound” indicates registration only. “Auto missing” indicates lookup failed. Use the launcher or Share link instead.
+- **Chrome downloads normally** — look for GhostRedirect in Vector logs. “159 bound” or “Adaptive bound” indicates registration only. “Manual only” indicates lookup failed. Use the launcher or Share link instead.
 - **Signature conflict** — test APKs and CI builds may use different signing keys. Disable and uninstall only Ghost Redirect before reinstalling, then re-enable its scope.
 - **Remove** — disable in Vector, restart Chrome and uninstall Ghost Redirect.
 
@@ -60,8 +60,16 @@ Independent experiment. See [Ghost Downloader](https://github.com/XiaoYouChR/Gho
 Auto.java listens for added and updated offline items during the first 30 seconds of a user-initiated download. It requires a visible Chrome activity, regular download namespace, non-transient item, in-progress state and a zero danger code. After asking Android to launch Ghost with the current URL, it requests cancellation by Chrome content ID. Launch does not prove that Ghost accepted the file. Canceling a draft or a failed import can require restarting the download. Very short transfers can finish before cancellation.
 
 A landing page can still open before a download starts. Blob URLs, POST bodies, authenticated sessions and background downloads are unsupported. Vector logs with “auto unavailable” indicate a method or class lookup failure. If callbacks install but nothing happens, capture only GhostRedirect log lines and the Chrome version. No URLs required.
-On the first Chrome activity resume, look for Ghost Redirect 0.5. Bound means the hook registered, not that a transfer succeeded. Missing indicates unavailable class, method or field. No new menu row is added.
+On the first Chrome activity resume, look for Ghost Redirect 0.6. Bound means the hook registered, not that a transfer succeeded. Missing indicates unavailable class, method or field. No new menu row is added.
 
 ## Chrome 159 mapping
 
-Only version 159.0.8154.112 code 815411204 is enabled. No dynamic remapping. Both tap and Download link depend on OfflineContentAggregatorBridge.onItemsAdded or onItemUpdated. Direct menu interception was removed because the delegate call is inlined. ContentId is se6 with namespace a and ID b. OfflineItem fields U, g0, s0, o0, Y, z0, y0, r0 and m0 represent ID, creation time, state, off-record, transient, dangerous, danger type, user gesture and URL. GURL.a holds the string. The notification cancel branch calls bridge.b(se6). Recheck all mappings before supporting another version. Never downgrade Chrome for this test.
+The dedicated adapter runs only on 159.0.8154.112 code 815411204. Both tap and Download link depend on OfflineContentAggregatorBridge.onItemsAdded or onItemUpdated. Direct menu interception was removed because the delegate call is inlined. ContentId is se6 with namespace a and ID b. OfflineItem fields U, g0, s0, o0, Y, z0, y0, r0 and m0 represent ID, creation time, state, off-record, transient, dangerous, danger type, user gesture and URL. GURL.a holds the string. The notification cancel branch calls bridge.b(se6). Recheck all mappings before supporting another version. Never downgrade Chrome for this test.
+
+## Adaptive adapter in 0.6
+
+Redirect selects Auto for the exact verified layout above. Other builds, or a failed binding, use Adaptive. The adapter discovers one static factory by its 39 argument types and return type in OfflineItemBridge. DownloadContract reads the current URL through the sole instance String in GURL. It rejects unknown or ambiguous layouts. No mapping is reused across Chrome restarts.
+
+In the Chrome process, Adaptive observes PendingIntent.getService and matches only Chrome's explicit DOWNLOAD_CANCEL action for the same regular download ID. The link and action can arrive in either order. Unmatched entries expire after five seconds. The module sends the action only after Android accepts the draft launch. Keep Chrome focused. Notification behavior, a changed JNI signature, or changes to the meaning of same-typed arguments can break compatibility. Manual sharing is the fallback.
+
+To add a layout, verify Chromium's argument semantics and compiled signature first. Add a separate decoder and extend tests/ContractTest.java before enabling it. Never infer cancellation from method order. Run the workflow checks and test on device with a large public HTTPS link, a private tab, an interrupted transfer and two concurrent downloads. Verify the original cancellation affects only the matching ID.
